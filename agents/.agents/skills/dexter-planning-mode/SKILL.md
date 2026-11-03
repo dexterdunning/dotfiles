@@ -144,6 +144,8 @@ Options:
 
 Only create the full artifact after Dexter chooses or clearly asks for it.
 
+If the chosen artifact is a design doc or spec, hand off to `design-doc`: create its notes file (Stage: 1 frame done, audience, verdict to test) and emit `## ⏸ Stage 1 done: frame` with Next: `spec-evidence-ledger`.
+
 ## Artifact Guidance
 
 ### Bug Fix Plan

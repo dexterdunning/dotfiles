@@ -180,6 +180,16 @@ A design doc must (1) communicate a coherent plan and (2) justify decisions over
 
 For `self`, after findings ask: apply edits to the file?
 
+### Design-doc extras (`self`, when a `design-doc` notes file exists)
+
+Add these checklist rows:
+- Story: Overview states verdict + scope; sections ordered by reviewer questions; each design section leads with "what we do".
+- Consistency: no text contradicts the decision log; one statement per rule (no duplicates that drift).
+- Tags: every row/bullet is works today / build / open / out of scope; work list matches the "build" tags.
+- Style lint against [../design-doc/style.md](../design-doc/style.md): em dashes, bolding, jargon, evidence in the body.
+
+Then emit `## ⏸ Stage 6 done: review` with Next: `gdoc-publish` (or back to stage 5 for fixes).
+
 ---
 
 ## Relationship to other skills

@@ -6,6 +6,14 @@ argument-hint: [feature or problem area]
 
 This skill creates a technical specification document. You may skip steps that aren't necessary for the scope of the change.
 
+## Section mode (design-doc stage 5)
+
+If a `design-doc` notes file and approved outline exist, skip Phases 1-2 and the template below. Instead:
+- Draft one outline section at a time, following [../design-doc/style.md](../design-doc/style.md) (this overrides the bold-callout guidance below).
+- After each section: show it, ask "approve / change / keep going" and wait. "Keep going" = draft the rest without stopping.
+- Log any new decision and sweep earlier sections for contradictions.
+- When all sections are approved, emit `## ⏸ Stage 5 done: draft` with Next: `review-spec self` (catch contradictions before reviewers do).
+
 ## Phase 1: Understand the problem
 
 1. Ask the user for a detailed description of the problem they want to solve, current pain points, and any solution ideas they already have.
