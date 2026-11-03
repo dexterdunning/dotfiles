@@ -8,3 +8,9 @@ agents/.agents/skills/launchdarkly-flag-command/
 **/*ninja-dev-sync.json
 **/*ada
 **/*brazil
+
+# per-app configs that live in ~/.config (symlinked into nvim/.config) — don't track
+nvim/.config/mg-deepseek/
+nvim/.config/qBittorrent/
+nvim/.config/zed/
+nvim/.config/opencode/
