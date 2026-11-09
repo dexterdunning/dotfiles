@@ -32,7 +32,7 @@ Draft paste-ready interview feedback grounded in what happened during the interv
 
 ## Scorecard drafting (generic structure)
 
-When drafting for a Coding/Algo interview scorecard, produce sections that can each be pasted separately:
+First select the scorecard template for the candidate's level from the local supplement or user-supplied form, and read any referenced template before drafting. Its field names, order, and rating scale take precedence over this generic layout. Use the generic sections below only when no matching template is available; do not append them as duplicate form fields.
 
 - **Overall rating** — Strong No / No / Yes / Strong Yes. Recommend one; when mixed signals make an adjacent rating defensible, name it and say what tips the scale.
 - **Overall feedback** — short paragraph (2–4 sentences) leading with the decision, and explicitly naming the strongest counterbalancing strength even when the rating is a No.

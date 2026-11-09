@@ -15,10 +15,10 @@ Read the user's Slack writing style from memory at the configured style-source p
 If the user specifies a formality level, adjust accordingly:
 
 ### Casual (default)
-The user's natural Slack voice. Lowercase starts, short sentences, no headers, linear flow. Technical terms in backticks but everything else reads like talking to a coworker. This is the default.
+The user's natural Slack voice: casual, warm, and conversational, with normal capitalization (including sentence starts, "I", and names) and mostly grammatically complete sentences. Use contractions, short sentences, and occasional fragments or shortened phrasing when they improve readability. Casual does not mean all lowercase, deliberate typos, or dropping words at the expense of clarity. No headers; keep a linear flow. Use backticks for code identifiers, not ordinary technical terms. This is the default.
 
 ### Standard
-Slightly more structured. May capitalize sentence starts and use a brief intro line. Still no bold headers or numbered lists. Good for cross-team threads where people don't have full context.
+Slightly more structured, with normal capitalization and an optional brief intro line. Still no bold headers or numbered lists. Good for cross-team threads where people don't have full context.
 
 ### Formal
 For exec-facing or company-wide channels. Proper capitalization, clear paragraph breaks, may use bold for key terms (not headers). Still concise — no corporate filler.
