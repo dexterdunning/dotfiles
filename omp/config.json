@@ -20,7 +20,8 @@
     "softRequestBudget": 40,
     "completionProbe": false,
     "enableEffort": true,
-    "maxEffort": "medium",
+    "maxEffort": "high",
+    "perCallModel": "on",
     "prewalk": false
   },
   "providers": {"cacheWarming": "off"},

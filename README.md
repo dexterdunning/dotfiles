@@ -76,6 +76,24 @@ Existing managed paths are preserved under numbered entries in `~/.local/state/d
 
 Auth, live MCP configuration, sessions, caches, and databases are not imported. Do not put them in `pi/files/` or any source tree. `.gitignore` is a guardrail, not a secret scanner, and does not remove tracked files or historical exposure. Review Git history before sharing; exposed credentials must be revoked, not merely deleted from the latest version.
 
+### Opt-in coordinator mode
+
+Say `coordinator mode on: <objective>` or invoke the shared `coordinator-mode` skill (OMP: `/skill:coordinator-mode`). Say `coordinator mode off` to restore inline-first behavior. This is an instruction-based workflow, not a native OMP setting or a separate profile.
+
+The main agent owns decisions, dependencies, integration and completion; bounded workers handle substantial execution, including a single implementation task. Small questions and inspections stay inline. Worker reasoning defaults to medium, with high available for difficult implementation/review; keep the main model unchanged. The two-worker limit, no-nesting rule and approval boundaries remain unchanged.
+
+Feature work loads `feature-verification` (OMP: `/skill:feature-verification`) before implementation: define acceptance scenarios and local seed prerequisites, exercise the actual changed API/UI/CLI surface, fix confirmed gaps and capture expected/actual results. Require a separate read-only reviewer, preferably from a different model family, before completion. Use configured task/slow roles rather than adding fixed-model agent types; private model routing remains private. Runtime proof and review are complementary, not interchangeable.
+
+OMP enables `task.perCallModel` so the coordinator can explicitly select another already-configured route for review; this does not approve arbitrary models. Keep selection within the task/slow role policy. The high effort ceiling is a limit, not a new default, and the effective level may be lower when a model does not support medium.
+
+Optional domain recipes belong in `~/.agents/skill-overrides/feature-verification/instructions.md`. Existing browser workflows must use the active harness's real tools/authentication and prove the selected checkout; local frontend plus production backend is not local fullstack proof. Include checks, reviewer verdict and evidence in an authorized PR or return local artifacts when publication is not authorized. Background availability does not grant broader autonomy.
+
+Substantial feature work keeps one `Task ledger` section in the existing project plan or handoff, with scope, dependencies, observed worker/worktree/model state, verification evidence, review dispositions, fix-round count and next action. Native todos are the live checklist; checkpoints link the ledger instead of duplicating it. Resume reconciles actual state before dispatch, so an unreachable worker or a stale checkbox never triggers blind replay.
+
+Reviews return evidence-backed findings for coordinator triage. Each accepted fix round includes the author's fix, affected verification and targeted re-review; at most two rounds are allowed per task, preserved across sessions and worker changes. Remaining blocking findings stop execution with evidence and options, not another automatic retry. Earlier anti-spiral stops still apply.
+
+An existing planning session can read `~/.agents/skills/coordinator-mode/SKILL.md`, `~/.agents/skills/feature-verification/SKILL.md` and `~/.agents/skills/handoff-prompt/SKILL.md` fresh from disk, then add the ledger and acceptance scenarios to its current plan. This does not restart planning, activate execution, change models or expand permissions. Skill discovery/tool/provider changes may need restart; checkpoint and resume the same workstream if so. After execution is approved, use `coordinator mode on: <approved slice>`; `status` reports evidence/blockers and `pause` stops new dispatch while active work is reconciled.
+
 ### Verification
 
 Disposable install (no model calls or package installation):

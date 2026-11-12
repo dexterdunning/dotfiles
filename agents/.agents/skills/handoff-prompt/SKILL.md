@@ -16,15 +16,23 @@ Use this skill when Dexter asks to checkpoint, save progress for a fresh chat, o
 - Otherwise use `~/projects/docs/tmp/handoff-<short-slug>-<YYYYMMDD>.md`; reuse that file on later checkpoints for the same task.
 - Aim for 500–1,000 words at most, shorter for simple work. Link large evidence artifacts instead of embedding logs or transcripts. Replace stale state; do not append an endless session diary.
 - Include: goal and current phase; settled decisions and rationale; verified evidence with paths/queries/time windows; assumptions and open questions; failed approaches and why they failed; workspace path, branch, PRs and uncommitted work; active agents and their handles/status; one concrete next action, authorization boundaries, and stop conditions.
+- If the project already has a coordinator task ledger, link it rather than copying a second tracker. Preserve each task's actual worker/worktree state, evidence, finding dispositions and fix-round count; a checkpoint or new session never resets the two-round bound. Include whether coordinator mode is active and whether the current phase is planning or approved execution.
 - Preserve exact commands and test results that matter, distinguishing passed, failed, and not run. Never record a proposed action as completed.
 - Return the path and a short kickoff: “Use handoff-prompt resume mode with <path>.” Do not reset the session, commit, push, or launch another agent as part of checkpointing.
 
 ### Resume
 
 - Read the checkpoint and applicable guidance first. Verify live workspace/branch/diff and any relevant PR or worker state before relying on recorded state; do not switch branches or overwrite changes automatically.
+- If a task ledger exists, reconcile it with observed worker/worktree state and evidence before dispatch. Do not duplicate a running worker, replay verified work or treat an unreachable handle as lost work. Preserve review findings and fix-round counters. Missing/conflicting evidence must be resolved or recorded as blocked before repeating side effects.
 - Treat settled decisions as settled unless current evidence contradicts them. Read linked evidence selectively, not the entire historical investigation.
 - Continue only the stated next action within its recorded authorization. If implementation was not approved, or state/intent conflicts, report the discrepancy and ask before acting.
 - Update the same checkpoint at the next handoff. Do not create parallel summaries.
+
+## Adopting workflow updates in an existing session
+
+- Read the latest `~/.agents/skills/coordinator-mode/SKILL.md` and `~/.agents/skills/feature-verification/SKILL.md` from disk instead of relying on cached skill text. Re-read this skill for ledger-aware checkpoint/resume behavior. Reading instructions does not activate coordinator mode or grant execution approval.
+- For an agent already planning a workstream, preserve its existing plan, settled decisions and authorized phase. Add the task ledger and acceptance scenarios to that plan when requested; record unstarted work as planned, unexecuted checks as not run and unresolved decisions as blockers. Do not restart the design process or start implementation simply to adopt the workflow.
+- Skill text can be read fresh without discarding the conversation. New skill discovery, tool schemas or provider/runtime changes may require restart; if needed, make an authorized checkpoint and resume the same project after restart. Do not claim capabilities are active until observed, and do not change models or permissions as part of adoption.
 
 ## Where the prompt goes (default: tmp file)
 
