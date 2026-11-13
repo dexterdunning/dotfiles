@@ -7,6 +7,8 @@ allowed-tools: Bash(*), Read(*), Grep(*), Glob(*)
 
 Create a new git worktree and branch for starting a task.
 
+Scope: use a new worktree only for quick, parallelizable tasks (feature-flag removal, minor PR comments, small isolated fixes). For substantial or multi-step work, branch in the main checkout instead (check it is clean; return it to trunk when done); see the Workspace section of `~/.agents/AGENTS.md`.
+
 > **Local supplement:** If `~/.agents/skill-overrides/new-task/instructions.md` exists, read
 > it for the local main-checkout path, worktree root, trunk branch, and branch prefixes.
 > This skill works without it; the supplement never overrides repository policy or safety rules.

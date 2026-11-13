@@ -14,6 +14,7 @@ Use this skill for Dexter's branch/worktree setup across local repos.
 ## Defaults
 
 - Prefer existing repo conventions from local `AGENTS.md` / `CLAUDE.md`.
+- Default workspace: the main checkout for substantial or multi-step work (feature stacks, tests, hot test daemon, mypy); see the Workspace section of `~/.agents/AGENTS.md`. Create a worktree only for quick, parallelizable tasks (feature-flag removal, minor PR comments, small isolated fixes) or when Dexter asks.
 - Default worktree root per repo: use the repo's standard worktree location (the local supplement records it for these repos).
 - Default branch prefix: use the repo's or user's preferred prefix, unless the repo or user asks otherwise.
 - Branch names should use hyphens, not slashes.
@@ -31,12 +32,12 @@ When Dexter asks to create/start a new task:
 5. Add the required personal/agent prefix only when that matches the repo convention.
 6. Validate the local branch, remote branch, and target worktree path do not already exist.
 7. Check `git worktree list`.
-8. If the base branch is non-trunk and already checked out in a worktree, create the new branch in that same worktree so stacked tooling can manage the stack.
-9. Otherwise create a new worktree in the repo's standard location.
+8. If the base branch is non-trunk and already checked out (main checkout or a worktree), create the new branch there so stacked tooling can manage the stack.
+9. Otherwise, for substantial work, confirm the main checkout is clean and create the branch there (`git switch --no-track -c <branch-name> origin/<trunk-branch>`); return it to trunk when done. Create a new worktree in the repo's standard location only for quick, parallelizable tasks.
 10. Initialize/adopt branches with `gh stack`; keep local tracking separate from creating the native stack on GitHub. Use `create-stacked-pr` / `dexter-pr-workflow` for publishing and membership verification.
 11. Report the working directory, branch, base branch, and stack status.
 
-For a new task from trunk in a repo with a standard worktree root:
+For a quick, parallelizable task from trunk in a repo with a standard worktree root:
 
 ```bash
 git fetch origin <trunk-branch>
@@ -64,8 +65,8 @@ When Dexter asks to check out a PR:
 2. Fetch the PR head/base with the repo's host CLI, usually `gh pr view`.
 3. Run `git worktree list`.
 4. If the PR branch is already checked out, work there.
-5. If the PR is stacked and its base branch is already in a worktree, use that worktree and check out the PR branch there.
-6. Otherwise create a worktree in the standard location.
+5. If the PR is stacked and its base branch is already checked out (main checkout or a worktree), check out the PR branch there.
+6. Otherwise use the main checkout if it is clean and the work is substantial; create a worktree in the standard location only for quick, parallelizable tasks.
 7. For a native remote stack, use `gh stack checkout <PR-URL>` in the selected worktree to discover/adopt its branches; inspect `gh stack view --short`. Do not run sync/rebase merely to inspect or check out a PR.
 8. Report the path, branch, base, and stack relationship.
 

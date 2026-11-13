@@ -7,6 +7,8 @@ allowed-tools: Bash(*), Read(*), Grep(*), Glob(*)
 
 Check out a PR branch for local work. Handles worktrees and stacked branches correctly.
 
+Scope: for substantial work, check out in the clean main checkout rather than creating a new worktree; create one only for quick, parallelizable tasks (see the Workspace section of `~/.agents/AGENTS.md`).
+
 PR: $ARGUMENTS
 
 ## Instructions

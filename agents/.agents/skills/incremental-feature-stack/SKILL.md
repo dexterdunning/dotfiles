@@ -227,7 +227,7 @@ Do not implement until I confirm.
 
 | Skill | When |
 | --- | --- |
-| `new-task` | Create a worktree or add a branch in the stack's existing worktree |
+| `new-task` | Branch setup; feature stacks live in the main checkout by default (worktrees only for quick, parallelizable tasks) |
 | `create-stacked-pr` | Repository PR flow, native stack linking, labels, and verification |
 | `review-comments` | Neovim review between steps |
 
