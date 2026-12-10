@@ -14,6 +14,42 @@ This stows only the editor, terminal, window-manager, tmux, and shell packages. 
 
 The shell optionally sources `~/.config/dotfiles/work.zsh` for private work setup and `~/.config/dotfiles/buildkite.zsh` for a local credential. Neither file belongs in this repository. The agent installer can link the work setup, but never installs credentials.
 
+## New Mac: Tern and OMP
+
+Install Tern and OMP first. From this checkout, use `tern/settings.json` for terminal preferences; use `setup-agents.py` separately for OMP. Neither step syncs sessions or credentials.
+
+With the `tern` CLI on `PATH`, run this from the dotfiles root. It uses Tern's reported config location (normally `~/Library/Application Support/Tern`) and backs up any existing settings before replacing them:
+
+```sh
+(
+  set -e
+  plugins_dir=$(tern plugin dir)
+  config_dir=$(dirname "$plugins_dir")
+  mkdir -p "$config_dir"
+  if [ -L "$config_dir/settings.json" ]; then
+    printf 'Refusing to overwrite symlink: %s/settings.json\n' "$config_dir" >&2
+    exit 1
+  fi
+  if [ -f "$config_dir/settings.json" ]; then
+    backup=$(mktemp "$config_dir/settings.json.backup.XXXXXX")
+    cp "$config_dir/settings.json" "$backup"
+    printf 'Backed up Tern settings to %s\n' "$backup"
+  fi
+  cp tern/settings.json "$config_dir/settings.json"
+)
+```
+
+In Tern, choose **Reload settings** from the command palette. If the CLI and GUI use different environments, use the destination shown in **Settings → Advanced → Settings file**. Keep the live file as a copy, not a symlink. To sync later UI changes back, review the diff and copy only portable preferences into `tern/settings.json`; leave host details, provider credentials, and runtime data out of Git.
+
+For OMP, follow **Pi and OMP** below. To reproduce the `trial` profile with a separately cloned private checkout, preview and then apply:
+
+```sh
+python3 setup-agents.py --private ~/dotfiles-private --omp-profile trial
+python3 setup-agents.py --private ~/dotfiles-private --omp-profile trial --apply
+```
+
+Without the private checkout, omit `--private ~/dotfiles-private` to install public defaults. Start OMP with the selected profile (`omp --profile trial` for the commands above) and authenticate on the new machine.
+
 ## Pi and OMP
 
 Requires Python 3.11+; the installer uses only the standard library. Preview first:

@@ -1,0 +1,17 @@
+{
+  "theme": "Dark",
+  "theme_dark": "dark-aurora",
+  "theme_light": "dark-lavender",
+  "cursor": {
+    "shape": "block"
+  },
+  "layout": "Rail",
+  "font_size": 16,
+  "tabs": "Vertical",
+  "agents": {
+    "notify_turn_finished": true
+  },
+  "keybinds": {
+    "cmd+shift+n": "new_session"
+  }
+}
