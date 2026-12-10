@@ -41,14 +41,14 @@ With the `tern` CLI on `PATH`, run this from the dotfiles root. It uses Tern's r
 
 In Tern, choose **Reload settings** from the command palette. If the CLI and GUI use different environments, use the destination shown in **Settings → Advanced → Settings file**. Keep the live file as a copy, not a symlink. To sync later UI changes back, review the diff and copy only portable preferences into `tern/settings.json`; leave host details, provider credentials, and runtime data out of Git.
 
-For OMP, follow **Pi and OMP** below. To reproduce the `trial` profile with a separately cloned private checkout, preview and then apply:
+For OMP, preview and apply the public settings to the `trial` profile:
 
 ```sh
-python3 setup-agents.py --private ~/dotfiles-private --omp-profile trial
-python3 setup-agents.py --private ~/dotfiles-private --omp-profile trial --apply
+python3 setup-agents.py --omp-profile trial
+python3 setup-agents.py --omp-profile trial --apply
 ```
 
-Without the private checkout, omit `--private ~/dotfiles-private` to install public defaults. Start OMP with the selected profile (`omp --profile trial` for the commands above) and authenticate on the new machine.
+Start OMP with `omp --profile trial` and authenticate on the new machine. No private directory is required. If you already have a separate private source directory on that machine, add `--private /path/to/private-source` to both setup commands to include its overrides.
 
 ## Pi and OMP
 

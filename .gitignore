@@ -1,13 +1,3 @@
-**/*.DS_Store
-.claude-plugin/
-agents/dexter-skills/
-agents/.agents/.skill-lock.json
-agents/.agents/skills/investigate/
-agents/.agents/skills/launchdarkly-flag-command/
-**/__pycache__/
-**/*ninja-dev-sync.json
-**/*ada
-**/*brazil
 **/node_modules/
 
 # Agent credentials and generated/local configuration must stay outside this repo.
@@ -26,3 +16,14 @@ dotfiles-private/
 **/.env.*
 !**/.env.example
 **/*.zip
+
+**/*.DS_Store
+.claude-plugin/
+agents/dexter-skills/
+agents/.agents/.skill-lock.json
+agents/.agents/skills/investigate/
+agents/.agents/skills/launchdarkly-flag-command/
+**/__pycache__/
+**/*ninja-dev-sync.json
+**/*ada
+**/*brazil
