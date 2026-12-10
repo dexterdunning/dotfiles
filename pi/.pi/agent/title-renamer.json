@@ -1,0 +1,10 @@
+{
+  "apply": {
+    "terminalTitle": true,
+    "sessionName": true,
+    "overwriteSessionName": true
+  },
+  "style": {
+    "maxChars": 40
+  }
+}

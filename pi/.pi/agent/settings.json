@@ -1,0 +1,17 @@
+{
+  "defaultThinkingLevel": "medium",
+  "packages": [
+    "npm:pi-mcp-adapter",
+    "npm:@juicesharp/rpiv-warp",
+    "npm:pi-smart-web-search",
+    "npm:pi-smart-fetch",
+    "npm:pi-title-renamer",
+    "npm:pi-browser-use",
+    "npm:pi-context-prune@1.4.0",
+    "npm:pi-checklist",
+    "npm:pi-vim-flash",
+    "npm:pi-geminicli-oauth@0.1.5"
+  ],
+  "theme": "dark",
+  "extensions": ["-builtin:mcp"]
+}

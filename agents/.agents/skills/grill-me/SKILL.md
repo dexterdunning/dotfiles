@@ -41,6 +41,8 @@ Stop when every branch of the decision tree is either:
 
 At the end, provide a brief summary of all resolved decisions and any deferred items.
 
+If running inside `design-doc` (a notes file exists): append each resolved decision to its decision log, move deferred items to the outline's open/out-of-scope tags, then emit `## ⏸ Stage 4 done: grill` with Next: `write-spec` section mode.
+
 ---
 
 Start by reading any provided context, then ask your first question.
